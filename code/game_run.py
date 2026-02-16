@@ -71,9 +71,9 @@ def runRound(pair, auction):
         contextItem = contextJson[turn]
         v1 = contextItem["v1"]
         v2 = contextItem["v2"]
-
-        v1 = random.random()
-        v2 = random.random()
+        v0 = random.random()
+        v1 = random.random() + v0
+        v2 = random.random() + v0
         bid1 = moduleA.strategy(v1, totalScore1, totalPayment1, ROI1, history1)
         bid2 = moduleB.strategy(v2, totalScore2, totalPayment2, ROI2, history2)
         bid1 = max(bid1, 0)
@@ -176,3 +176,4 @@ def runFullPairingTournament(auctionFolder, stratsFolder):
     
     
 runFullPairingTournament(AUCTION_FOLDER, STRATEGY_FOLDER)
+
